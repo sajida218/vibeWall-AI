@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VibeWall — AI Wallpapers, Your Vibe</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050508;--sf:#0d0d14;--sf2:#13131e;--bd:rgba(255,255,255,0.07);--bd2:rgba(255,255,255,0.13);--tx:#f0f0f8;--mu:rgba(240,240,248,0.45);--a1:#7c5cfc;--a2:#fc5cf8;--a3:#5cf8e4;--a4:#fcb85c;--g1:rgba(124,92,252,0.35);}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--tx);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden;}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0;animation:orbF 14s ease-in-out infinite;}
+.orb1{width:520px;height:520px;top:-160px;left:-120px;background:rgba(124,92,252,0.16);animation-delay:0s;}
+.orb2{width:420px;height:420px;top:35%;right:-130px;background:rgba(252,92,248,0.11);animation-delay:-5s;}
+.orb3{width:380px;height:380px;bottom:10%;left:15%;background:rgba(92,248,228,0.07);animation-delay:-10s;}
+@keyframes orbF{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-50px) scale(1.06);}}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:18px 40px;background:rgba(5,5,8,0.75);backdrop-filter:blur(24px);border-bottom:0.5px solid var(--bd);}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;background:linear-gradient(135deg,var(--a1),var(--a2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.nav-links{display:flex;gap:30px;}
+.nav-links a{color:var(--mu);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s;}
+.nav-links a:hover{color:var(--tx);}
+.nav-cta{background:linear-gradient(135deg,var(--a1),var(--a2));border:none;color:#fff;padding:10px 22px;border-radius:100px;font-size:14px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;}
+section{position:relative;z-index:1;}
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 40px 60px;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(124,92,252,0.12);border:0.5px solid rgba(124,92,252,0.4);padding:6px 18px;border-radius:100px;font-size:12px;font-weight:600;color:var(--a1);margin-bottom:32px;animation:fadeUp .8s ease both;}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--a1);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+.hero-title{font-family:'Syne',sans-serif;font-size:clamp(50px,8vw,96px);font-weight:800;line-height:1.02;letter-spacing:-3px;margin-bottom:24px;animation:fadeUp .8s .1s ease both;}
+.grad{background:linear-gradient(135deg,var(--a1) 0%,var(--a2) 50%,var(--a4) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero-sub{font-size:18px;color:var(--mu);max-width:520px;line-height:1.7;margin-bottom:48px;animation:fadeUp .8s .2s ease both;}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;animation:fadeUp .8s .3s ease both;}
+.btn-primary{background:linear-gradient(135deg,var(--a1),var(--a2));border:none;color:#fff;padding:15px 36px;border-radius:100px;font-size:16px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;box-shadow:0 0 40px var(--g1);transition:opacity .2s,transform .15s;}
+.btn-primary:hover{opacity:.9;transform:scale(.98);}
+.btn-ghost{background:rgba(255,255,255,0.05);border:0.5px solid var(--bd2);color:var(--tx);padding:15px 36px;border-radius:100px;font-size:16px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+.showcase{display:flex;gap:14px;justify-content:center;align-items:center;margin-top:64px;animation:fadeUp .8s .5s ease both;}
+.sc-card{border-radius:20px;overflow:hidden;flex-shrink:0;position:relative;border:0.5px solid rgba(255,255,255,0.1);transition:transform .4s;}
+.sc-card:hover{transform:translateY(-8px) scale(1.02);}
+.sc-card canvas{display:block;}
+.sc-lbl{position:absolute;bottom:14px;left:14px;font-size:9px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:rgba(255,255,255,0.6);}
+#generate{padding:100px 40px;max-width:1100px;margin:0 auto;}
+.sl{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--a1);margin-bottom:14px;}
+.st{font-family:'Syne',sans-serif;font-size:clamp(34px,5vw,56px);font-weight:800;letter-spacing:-2px;line-height:1.1;margin-bottom:48px;}
+.steps-wrap{background:var(--sf);border:0.5px solid var(--bd);border-radius:28px;overflow:hidden;}
+.step-hdr{display:flex;gap:10px;padding:22px 30px;border-bottom:0.5px solid var(--bd);flex-wrap:wrap;}
+.sp{padding:8px 20px;border-radius:100px;font-size:13px;font-weight:600;cursor:pointer;border:0.5px solid transparent;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.sp.active{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;box-shadow:0 0 20px var(--g1);}
+.sp.done{background:rgba(124,92,252,0.1);border-color:rgba(124,92,252,0.3);color:var(--a1);}
+.sp.inactive{background:rgba(255,255,255,0.03);border-color:var(--bd);color:var(--mu);}
+.step-ct{padding:36px 30px;min-height:300px;}
+.vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-bottom:24px;}
+.vc{padding:18px 12px;border-radius:16px;text-align:center;border:0.5px solid var(--bd);cursor:pointer;transition:all .2s;background:var(--sf2);position:relative;overflow:hidden;user-select:none;}
+.vc:hover{border-color:var(--a1);background:rgba(124,92,252,0.08);transform:translateY(-2px);}
+.vc.sel{border-color:var(--a1);background:rgba(124,92,252,0.15);box-shadow:0 0 18px rgba(124,92,252,0.2);}
+.vc.sel::after{content:'✓';position:absolute;top:7px;right:9px;font-size:9px;color:var(--a1);font-weight:700;}
+.vi{font-size:26px;margin-bottom:7px;display:block;}
+.vn{font-size:11px;font-weight:600;}
+.vs{font-size:9px;color:var(--mu);margin-top:2px;}
+.cg{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px;}
+.cs{width:46px;height:46px;border-radius:12px;cursor:pointer;border:2.5px solid transparent;transition:all .2s;}
+.cs:hover{transform:scale(1.1);}
+.cs.sel{border-color:#fff;transform:scale(1.18);box-shadow:0 0 18px rgba(255,255,255,0.3);}
+.sg{margin-bottom:26px;}
+.sl2{display:flex;justify-content:space-between;margin-bottom:10px;font-size:13px;font-weight:500;}
+.sl2 span:last-child{color:var(--a1);font-weight:700;}
+.cr{width:100%;height:4px;-webkit-appearance:none;background:var(--bd2);border-radius:2px;outline:none;cursor:pointer;}
+.cr::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,var(--a1),var(--a2));cursor:pointer;box-shadow:0 0 10px var(--g1);}
+.dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;}
+.dc{padding:20px 14px;border-radius:16px;text-align:center;border:0.5px solid var(--bd);cursor:pointer;transition:all .2s;background:var(--sf2);}
+.dc:hover{border-color:var(--a3);}
+.dc.sel{border-color:var(--a3);background:rgba(92,248,228,0.07);}
+.di{font-size:30px;display:block;margin-bottom:9px;}
+.dn{font-size:13px;font-weight:600;}
+.dr{font-size:9px;color:var(--mu);margin-top:3px;}
+#result{padding:80px 40px;max-width:1100px;margin:0 auto;display:none;}
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;}
+.wf{border-radius:24px;overflow:hidden;border:0.5px solid var(--bd);background:var(--sf2);position:relative;}
+.wf canvas{display:block;width:100%;height:auto;}
+.lf{display:flex;flex-direction:column;align-items:center;justify-content:center;height:380px;gap:16px;}
+.spin{width:46px;height:46px;border-radius:50%;border:3px solid rgba(124,92,252,0.2);border-top-color:var(--a1);animation:spin 1s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ls{color:var(--mu);font-size:14px;text-align:center;max-width:240px;line-height:1.6;}
+.ri{display:flex;flex-direction:column;gap:18px;}
+.rc{background:var(--sf);border:0.5px solid var(--bd);border-radius:20px;padding:22px;}
+.rc h3{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;margin-bottom:8px;}
+.rc p{color:var(--mu);font-size:13px;line-height:1.7;}
+.pb{background:var(--sf2);border-radius:12px;padding:14px;font-family:monospace;font-size:11px;color:var(--a3);line-height:1.65;margin-top:10px;word-break:break-all;}
+.eg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;}
+.eb{padding:11px;border-radius:12px;border:0.5px solid var(--bd);background:var(--sf2);color:var(--tx);font-size:12px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;text-align:center;}
+.eb:hover{border-color:var(--a1);background:rgba(124,92,252,0.09);}
+.eb.full{grid-column:span 2;background:linear-gradient(135deg,var(--a1),var(--a2));border:none;color:#fff;padding:13px;font-size:14px;}
+.mr{display:flex;gap:16px;justify-content:center;align-items:flex-end;margin-top:20px;flex-wrap:wrap;}
+.pm{width:88px;background:#111;border-radius:18px;padding:6px;border:1.5px solid #2a2a2a;}
+.ps{border-radius:13px;overflow:hidden;aspect-ratio:9/19.5;}
+.ps canvas{width:100%;height:100%;display:block;}
+.lm{display:flex;flex-direction:column;align-items:center;}
+.lb2{width:160px;background:#1a1a1a;border-radius:10px 10px 0 0;padding:5px;border:1.5px solid #2a2a2a;}
+.lsw{border-radius:6px;overflow:hidden;aspect-ratio:16/10;}
+.lsw canvas{width:100%;height:100%;display:block;}
+.lc{width:176px;height:8px;background:#222;border-radius:0 0 8px 8px;border:1.5px solid #2a2a2a;border-top:none;}
+#explore{padding:100px 40px;max-width:1200px;margin:0 auto;}
+.masonry{columns:3;column-gap:14px;}
+.mi{break-inside:avoid;border-radius:18px;overflow:hidden;margin-bottom:14px;position:relative;cursor:pointer;border:0.5px solid var(--bd);transition:transform .3s;}
+.mi:hover{transform:scale(1.02);}
+.mi canvas{display:block;width:100%;}
+.mo{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 50%);opacity:0;transition:opacity .3s;display:flex;align-items:flex-end;padding:18px;}
+.mi:hover .mo{opacity:1;}
+.mm{color:#fff;}
+.mm h4{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;}
+.mm p{font-size:10px;opacity:.65;margin-top:1px;}
+#trending{padding:80px 40px;overflow:hidden;}
+.sc2{text-align:center;font-family:'Syne',sans-serif;font-size:clamp(28px,4vw,44px);font-weight:800;letter-spacing:-1.5px;margin-bottom:44px;}
+.tsc{display:flex;gap:14px;overflow-x:auto;padding-bottom:14px;scrollbar-width:none;}
+.tsc::-webkit-scrollbar{display:none;}
+.tc{flex-shrink:0;width:210px;border-radius:20px;overflow:hidden;position:relative;cursor:pointer;border:0.5px solid var(--bd);transition:transform .3s;height:270px;}
+.tc:hover{transform:translateY(-8px) scale(1.02);}
+.tc canvas{position:absolute;inset:0;width:100%;height:100%;}
+.tcn{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.75) 0%,transparent 55%);display:flex;flex-direction:column;justify-content:flex-end;padding:18px;z-index:1;}
+.tt{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:5px;}
+.tn{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:#fff;}
+.tct{font-size:10px;color:rgba(255,255,255,.45);margin-top:3px;}
+#community{padding:100px 40px;max-width:1100px;margin:0 auto;}
+.cg2{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;}
+.cc{border-radius:20px;overflow:hidden;border:0.5px solid var(--bd);cursor:pointer;transition:all .3s;}
+.cc:hover{border-color:var(--a1);transform:translateY(-4px);}
+.cw{aspect-ratio:9/16;overflow:hidden;}
+.cw canvas{width:100%;height:100%;display:block;}
+.cf{padding:12px 14px;background:var(--sf);display:flex;align-items:center;justify-content:space-between;}
+.cr2{display:flex;align-items:center;gap:8px;}
+.av{width:24px;height:24px;border-radius:50%;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;color:#fff;}
+.cn2{font-size:11px;color:var(--mu);}
+.lb3{font-size:11px;color:var(--mu);cursor:pointer;border:none;background:none;font-family:'DM Sans',sans-serif;}
+.lb3:hover,.lb3.liked{color:#fc5cf8;}
+#premium{padding:100px 40px;}
+.pi{max-width:880px;margin:0 auto;text-align:center;background:var(--sf);border:0.5px solid rgba(124,92,252,0.3);border-radius:32px;padding:70px 56px;position:relative;overflow:hidden;}
+.pi::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(124,92,252,0.14) 0%,transparent 70%);pointer-events:none;}
+.pb2{display:inline-block;background:linear-gradient(135deg,var(--a4),var(--a2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px;}
+.pt{font-family:'Syne',sans-serif;font-size:clamp(34px,5vw,58px);font-weight:800;letter-spacing:-2px;margin-bottom:18px;}
+.ps2{color:var(--mu);font-size:16px;line-height:1.7;margin-bottom:44px;max-width:500px;margin-left:auto;margin-right:auto;}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:18px;text-align:left;margin-bottom:36px;}
+.pl{padding:30px 26px;border-radius:20px;border:0.5px solid var(--bd);background:var(--sf2);position:relative;}
+.pl.ft{border-color:rgba(124,92,252,0.5);background:rgba(124,92,252,0.08);}
+.pll{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--mu);margin-bottom:7px;}
+.pp{font-family:'Syne',sans-serif;font-size:38px;font-weight:800;letter-spacing:-1.5px;margin-bottom:3px;}
+.pp sup{font-size:18px;vertical-align:top;margin-top:8px;}
+.pper{font-size:13px;color:var(--mu);margin-bottom:22px;}
+.pf{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.pf li{font-size:13px;color:var(--mu);display:flex;align-items:center;gap:8px;}
+.pf li::before{content:'✦';font-size:7px;color:var(--a1);}
+.pf li.on{color:var(--tx);}
+.popb{position:absolute;top:-11px;right:18px;background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;font-size:10px;font-weight:700;padding:4px 13px;border-radius:100px;}
+footer{border-top:0.5px solid var(--bd);padding:56px 40px 36px;max-width:1200px;margin:0 auto;}
+.ft{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:44px;margin-bottom:48px;}
+.fl{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;margin-bottom:14px;background:linear-gradient(135deg,var(--a1),var(--a2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.fd{color:var(--mu);font-size:13px;line-height:1.7;}
+.fc h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:18px;color:var(--mu);}
+.fc a{display:block;color:var(--mu);text-decoration:none;font-size:14px;margin-bottom:10px;}
+.fb{display:flex;justify-content:space-between;align-items:center;padding-top:28px;border-top:0.5px solid var(--bd);}
+.fb p{font-size:12px;color:var(--mu);}
+.gb{padding:17px 52px;border-radius:100px;background:linear-gradient(135deg,var(--a1),var(--a2));border:none;color:#fff;font-size:17px;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;position:relative;overflow:hidden;box-shadow:0 0 60px var(--g1);transition:all .2s;}
+.gb:hover{transform:scale(.98);opacity:.9;}
+.gb:disabled{opacity:.45;cursor:not-allowed;}
+.shim{position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);animation:shim 2.5s ease-in-out infinite;}
+@keyframes shim{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+#notif{position:fixed;bottom:28px;right:28px;z-index:900;padding:13px 22px;border-radius:14px;background:var(--sf);border:0.5px solid var(--bd2);font-size:13px;color:var(--tx);box-shadow:0 8px 32px rgba(0,0,0,.5);transform:translateY(100px);opacity:0;pointer-events:none;transition:all .3s ease;}
+#notif.show{transform:translateY(0);opacity:1;}
+#ls{position:fixed;inset:0;z-index:1000;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-direction:column;animation:lsOut .5s 1.6s ease forwards;}
+@keyframes lsOut{to{opacity:0;pointer-events:none;}}
+.lslogo{font-family:'Syne',sans-serif;font-size:40px;font-weight:800;background:linear-gradient(135deg,var(--a1),var(--a2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:lspop 1.5s ease;}
+@keyframes lspop{0%{opacity:0;transform:scale(.8);}60%{opacity:1;transform:scale(1.04);}100%{opacity:1;transform:scale(1);}}
+.lsbar{width:180px;height:2px;background:rgba(255,255,255,0.08);border-radius:2px;margin-top:22px;overflow:hidden;}
+.lsfill{height:100%;background:linear-gradient(90deg,var(--a1),var(--a2));animation:lsfill 1.4s ease forwards;}
+@keyframes lsfill{from{width:0;}to{width:100%;}}
+@media(max-width:768px){nav{padding:14px 18px;}.nav-links{display:none;}#hero{padding:90px 18px 50px;}.showcase{gap:8px;}.sc-card:nth-child(4){display:none;}#generate,#result,#explore,#community,#premium{padding:60px 18px;}.rg{grid-template-columns:1fr;}.plans{grid-template-columns:1fr;}.ft{grid-template-columns:1fr 1fr;}.masonry{columns:2;}}
+</style>
+</head>
+<body>
+<div id="ls"><div class="lslogo">VibeWall</div><div class="lsbar"><div class="lsfill"></div></div></div>
+<div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+<nav>
+  <div class="logo">VibeWall</div>
+  <div class="nav-links">
+    <a href="#explore">Explore</a><a href="#generate">Generate</a>
+    <a href="#trending">Trending</a><a href="#community">Community</a><a href="#premium">Premium</a>
+  </div>
+  <button class="nav-cta" onclick="goto('generate')">Create Free</button>
+</nav>
+
+<section id="hero">
+  <div class="hero-badge"><span class="dot"></span>AI-Powered · Canvas HD · 6 Device Types</div>
+  <h1 class="hero-title">Turn Your <span class="grad">Vibe</span><br>Into Wallpapers.</h1>
+  <p class="hero-sub">Select your mood, aesthetic, and energy. AI builds a cinematic wallpaper — rendered live in your browser.</p>
+  <div class="hero-actions">
+    <button class="btn-primary" onclick="goto('generate')">Generate Your Vibe</button>
+    <button class="btn-ghost" onclick="goto('explore')">Explore Gallery</button>
+  </div>
+  <div class="showcase" id="showcase"></div>
+</section>
+
+<section id="generate">
+  <p class="sl">✦ Create</p>
+  <h2 class="st">What's your vibe today?</h2>
+  <div class="steps-wrap">
+    <div class="step-hdr" id="shdr"></div>
+    <div class="step-ct" id="sct"></div>
+  </div>
+</section>
+
+<section id="result">
+  <p class="sl">✦ Your Wallpaper</p>
+  <h2 style="font-family:'Syne',sans-serif;font-size:clamp(28px,4vw,44px);font-weight:800;letter-spacing:-1.5px;margin-bottom:28px;">Generated For You</h2>
+  <div class="rg">
+    <div>
+      <div class="wf" id="wf"><div class="lf"><div class="spin"></div><p class="ls" id="lst">Crafting your vibe...</p></div></div>
+      <div class="mr" id="mr"></div>
+    </div>
+    <div class="ri">
+      <div class="rc"><h3>AI Prompt</h3><p>Crafted by the Vibe Engine from your selections.</p><div class="pb" id="gp">Generating...</div></div>
+      <div class="rc"><h3>Wallpaper Details</h3><p id="wd">Loading...</p></div>
+      <div class="rc"><h3>Export</h3>
+        <div class="eg">
+          <button class="eb full" onclick="exportW()">⬇ Download Wallpaper PNG</button>
+          <button class="eb" onclick="remixW()">🔄 Remix</button>
+          <button class="eb" onclick="shareW()">Share ↗</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="explore">
+  <p class="sl">✦ Explore</p>
+  <h2 class="st">Gallery</h2>
+  <div class="masonry" id="masonry"></div>
+</section>
+
+<section id="trending">
+  <h2 class="sc2">Trending Vibes</h2>
+  <div class="tsc" id="tsc"></div>
+</section>
+
+<section id="community">
+  <p class="sl">✦ Community</p>
+  <h2 class="st">Top Creations</h2>
+  <div class="cg2" id="cg2"></div>
+</section>
+
+<section id="premium">
+  <div class="pi">
+    <div class="pb2">✦ Unlock Full Power</div>
+    <h2 class="pt">Create Without Limits</h2>
+    <p class="ps2">Unlimited generations, 4K exports, motion wallpapers, and early access to every new feature.</p>
+    <div class="plans">
+      <div class="pl">
+        <p class="pll">Free</p><p class="pp"><sup>$</sup>0</p><p class="pper">forever</p>
+        <ul class="pf"><li class="on">5 generations/day</li><li class="on">HD exports</li><li class="on">3 device types</li><li>Motion wallpapers</li><li>4K exports</li><li>AI Style mixing</li></ul>
+      </div>
+      <div class="pl ft">
+        <div class="popb">Most Popular</div>
+        <p class="pll">Pro</p><p class="pp"><sup>$</sup>9</p><p class="pper">per month</p>
+        <ul class="pf"><li class="on">Unlimited generations</li><li class="on">4K + 8K exports</li><li class="on">All 6 device types</li><li class="on">Motion wallpapers</li><li class="on">AI Style mixing</li><li class="on">Priority generation</li></ul>
+      </div>
+    </div>
+    <button class="btn-primary" style="font-size:15px;padding:15px 44px;" onclick="notify('🚀 Pro plan — join waitlist!')">Start Free Trial</button>
+  </div>
+</section>
+
+<footer>
+  <div class="ft">
+    <div><div class="fl">VibeWall</div><p class="fd">AI-powered wallpapers crafted from your vibe, mood, and personality. Turn feelings into visuals.</p></div>
+    <div class="fc"><h4>Product</h4><a href="#generate">Generate</a><a href="#explore">Explore</a><a href="#trending">Trending</a><a href="#premium">Premium</a></div>
+    <div class="fc"><h4>Community</h4><a href="#community">Creations</a><a href="#">Discord</a><a href="#">Twitter</a></div>
+    <div class="fc"><h4>Company</h4><a href="#">About</a><a href="#">Blog</a><a href="#">Privacy</a></div>
+  </div>
+  <div class="fb"><p>© 2026 VibeWall. All rights reserved.</p><p>Made with ✦ and AI</p></div>
+</footer>
+<div id="notif"></div>
+
+<script>
+// ===== STATE =====
+const S={step:1,vibes:[],colors:[],energy:5,intensity:5,darkness:5,device:null,prompt:'',cvs:null};
+
+// ===== DATA =====
+const VIBES=[
+  {n:'Cyberpunk',i:'🌆',s:'neon city nights'},{n:'Dark Academia',i:'📚',s:'moody scholars'},
+  {n:'Lofi',i:'🎵',s:'chill beats'},{n:'Synthwave',i:'🌅',s:'80s retro future'},
+  {n:'Minimal',i:'◻',s:'clean clarity'},{n:'Nature',i:'🌿',s:'organic calm'},
+  {n:'Space',i:'🚀',s:'cosmic wonder'},{n:'Anime',i:'✨',s:'japanese art'},
+  {n:'Luxury',i:'💎',s:'refined elegance'},{n:'Neon Dreams',i:'💡',s:'electric glow'},
+  {n:'Rainy Mood',i:'🌧',s:'cozy nostalgia'},{n:'Hacker',i:'⌨',s:'terminal green'},
+  {n:'Spiritual',i:'🔮',s:'sacred geometry'},{n:'Gaming',i:'🎮',s:'high energy'},
+  {n:'Productivity',i:'⚡',s:'laser focused'},{n:'Artistic',i:'🎨',s:'expressive chaos'},
+  {n:'Moody',i:'🌑',s:'emotional depth'},{n:'Calm',i:'🧘',s:'breathe slow'},
+  {n:'Aggressive',i:'🔥',s:'raw power'},{n:'Retro',i:'📻',s:'chrome & warmth'},
+];
+const COLORS=[
+  {n:'Deep Purple',h:'#4c1d95'},{n:'Electric Blue',h:'#1d4ed8'},{n:'Neon Pink',h:'#ec4899'},
+  {n:'Cyber Teal',h:'#06b6d4'},{n:'Amber Gold',h:'#f59e0b'},{n:'Emerald',h:'#10b981'},
+  {n:'Crimson',h:'#dc2626'},{n:'Midnight',h:'#0f172a'},{n:'Rose',h:'#f43f5e'},
+  {n:'Indigo',h:'#6366f1'},{n:'Lime',h:'#84cc16'},{n:'Orange',h:'#f97316'},
+];
+const DEVICES=[
+  {n:'iPhone',i:'📱',r:'1290×2796',k:'iphone',ratio:9/19.5},
+  {n:'Android',i:'📲',r:'1440×3120',k:'android',ratio:9/19.5},
+  {n:'MacBook',i:'💻',r:'2560×1600',k:'macbook',ratio:16/10},
+  {n:'Windows',i:'🖥',r:'1920×1080',k:'windows',ratio:16/9},
+  {n:'4K Display',i:'🖥',r:'3840×2160',k:'4k',ratio:16/9},
+  {n:'Apple Watch',i:'⌚',r:'396×484',k:'watch',ratio:9/11},
+];
+
+// ===== CANVAS WALLPAPER ENGINE =====
+function hex2rgb(hex){
+  const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
+  return[r,g,b];
+}
+function rgba(hex,a){const[r,g,b]=hex2rgb(hex);return `rgba(${r},${g},${b},${a})`;}
+function darken(hex,amt){
+  const[r,g,b]=hex2rgb(hex);
+  return `rgb(${Math.round(r*(1-amt))},${Math.round(g*(1-amt))},${Math.round(b*(1-amt))})`;
+}
+
+const COLOR_PALETTES={
+  'Deep Purple':['#0a0020','#1a0045','#3d0090','#7c3aed'],
+  'Electric Blue':['#000a1a','#001a40','#003090','#3b82f6'],
+  'Neon Pink':['#1a0015','#3d0030','#900060','#ec4899'],
+  'Cyber Teal':['#00101a','#002a35','#005060','#06b6d4'],
+  'Amber Gold':['#1a0e00','#3d2000','#804000','#f59e0b'],
+  'Emerald':['#001a0a','#003515','#006628','#10b981'],
+  'Crimson':['#1a0000','#3d0000','#800000','#dc2626'],
+  'Midnight':['#000005','#05050f','#0a0a1a','#1e1b4b'],
+  'Rose':['#1a0010','#3d0020','#800040','#f43f5e'],
+  'Indigo':['#05001a','#10003d','#200080','#6366f1'],
+  'Lime':['#051a00','#103d00','#208000','#84cc16'],
+  'Orange':['#1a0500','#3d1000','#802000','#f97316'],
+};
+
+const VIBE_STYLE={
+  'Cyberpunk':'cyber','Dark Academia':'lofi','Lofi':'lofi','Synthwave':'synth',
+  'Minimal':'minimal','Nature':'nature','Space':'space','Anime':'lofi',
+  'Luxury':'minimal','Neon Dreams':'cyber','Rainy Mood':'lofi','Hacker':'cyber',
+  'Spiritual':'geo','Gaming':'cyber','Productivity':'minimal','Artistic':'paint',
+  'Moody':'lofi','Calm':'nature','Aggressive':'synth','Retro':'synth',
+};
+
+function makeCanvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c;}
+
+function drawWall(canvas,vibes,colors,energy,intensity,darkness){
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width,H=canvas.height;
+  const pal=COLOR_PALETTES[colors[0]]||COLOR_PALETTES['Deep Purple'];
+  const style=VIBE_STYLE[vibes[0]]||'default';
+  const dk=darkness/10,en=energy/10,it=intensity/10;
+  ctx.clearRect(0,0,W,H);
+
+  // Base gradient bg
+  const bg=ctx.createLinearGradient(0,0,W*.5,H);
+  bg.addColorStop(0,darken(pal[0],dk*.3));
+  bg.addColorStop(.5,darken(pal[1],dk*.15));
+  bg.addColorStop(1,pal[2]);
+  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+
+  // Style renders
+  if(style==='cyber'||style==='synth')drawCyber(ctx,W,H,pal,en,it,style);
+  else if(style==='space')drawSpace(ctx,W,H,pal,en,it);
+  else if(style==='nature')drawNature(ctx,W,H,pal,en,it);
+  else if(style==='lofi')drawLofi(ctx,W,H,pal,en,it);
+  else if(style==='minimal')drawMinimal(ctx,W,H,pal,en,it);
+  else if(style==='geo')drawGeo(ctx,W,H,pal,en,it);
+  else if(style==='paint')drawPaint(ctx,W,H,pal,en,it);
+  else drawDefault(ctx,W,H,pal,en,it);
+
+  // Multi-color blend if 2nd color selected
+  if(colors[1]&&COLOR_PALETTES[colors[1]]){
+    const pal2=COLOR_PALETTES[colors[1]];
+    const blend=ctx.createRadialGradient(W*.8,H*.2,0,W*.8,H*.2,W*.5);
+    blend.addColorStop(0,rgba(pal2[3],.25));
+    blend.addColorStop(1,'transparent');
+    ctx.fillStyle=blend;ctx.fillRect(0,0,W,H);
+  }
+
+  // Vignette
+  const vig=ctx.createRadialGradient(W/2,H/2,H*.15,W/2,H/2,H*.85);
+  vig.addColorStop(0,'transparent');
+  vig.addColorStop(1,`rgba(0,0,0,${.4+dk*.3})`);
+  ctx.fillStyle=vig;ctx.fillRect(0,0,W,H);
+
+  // Film grain
+  if(it>.5){
+    const amt=it*18;
+    const id=ctx.getImageData(0,0,W,H);const d=id.data;
+    for(let i=0;i<d.length;i+=4){const n=(Math.random()-.5)*amt;d[i]+=n;d[i+1]+=n;d[i+2]+=n;}
+    ctx.putImageData(id,0,0);
+  }
+}
+
+function drawCyber(ctx,W,H,pal,en,it,style){
+  // Grid
+  const gs=W/14;
+  ctx.strokeStyle=style==='synth'?rgba(pal[3],.12):rgba('#00ffcc',.09);
+  ctx.lineWidth=.6;
+  for(let x=0;x<W;x+=gs){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+  for(let y=0;y<H;y+=gs){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+
+  // Main glow orb
+  const gx=W*(.3+en*.2),gy=H*(.3+en*.1);
+  const gg=ctx.createRadialGradient(gx,gy,0,gx,gy,W*.45);
+  gg.addColorStop(0,rgba(pal[3],.55));gg.addColorStop(1,'transparent');
+  ctx.fillStyle=gg;ctx.fillRect(0,0,W,H);
+
+  // Streaks
+  const streak=it*8+4;
+  for(let i=0;i<streak;i++){
+    const x=Math.random()*W,len=H*(.3+Math.random()*.4);
+    const sg=ctx.createLinearGradient(x,0,x+W*.04,len);
+    sg.addColorStop(0,'transparent');sg.addColorStop(.5,rgba(pal[3],.7));sg.addColorStop(1,'transparent');
+    ctx.strokeStyle=sg;ctx.lineWidth=.5+Math.random()*1.5;
+    ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+W*.05,len);ctx.stroke();
+  }
+
+  // Scanlines
+  ctx.fillStyle='rgba(0,0,0,0.04)';
+  for(let y=0;y<H;y+=4)ctx.fillRect(0,y,W,1);
+
+  // Secondary orbs
+  for(let i=0;i<3;i++){
+    const ox=Math.random()*W,oy=Math.random()*H;
+    const og=ctx.createRadialGradient(ox,oy,0,ox,oy,W*(.05+it*.08));
+    og.addColorStop(0,rgba(pal[3],.4));og.addColorStop(1,'transparent');
+    ctx.fillStyle=og;ctx.fillRect(0,0,W,H);
+  }
+}
+
+function drawSpace(ctx,W,H,pal,en,it){
+  // Stars
+  const stars=100+it*150;
+  for(let i=0;i<stars;i++){
+    const x=Math.random()*W,y=Math.random()*H,r=Math.random()*1.8;
+    ctx.fillStyle=`rgba(255,255,255,${.2+Math.random()*.8})`;
+    ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+  }
+  // Nebula
+  for(let i=0;i<5;i++){
+    const nx=Math.random()*W,ny=Math.random()*H;
+    const ng=ctx.createRadialGradient(nx,ny,0,nx,ny,W*(.1+it*.15));
+    ng.addColorStop(0,rgba(pal[3],.22));ng.addColorStop(1,'transparent');
+    ctx.fillStyle=ng;ctx.fillRect(0,0,W,H);
+  }
+  // Planet
+  const pr=W*(.07+en*.04),px=W*.72,py=H*.28;
+  const pg=ctx.createRadialGradient(px-pr*.3,py-pr*.3,pr*.1,px,py,pr);
+  pg.addColorStop(0,rgba(pal[3],.95));pg.addColorStop(.6,rgba(pal[2],.8));pg.addColorStop(1,'rgba(0,0,0,0.8)');
+  ctx.fillStyle=pg;ctx.beginPath();ctx.arc(px,py,pr,0,Math.PI*2);ctx.fill();
+  // Ring
+  ctx.save();ctx.translate(px,py);ctx.scale(1,.28);
+  ctx.strokeStyle=rgba(pal[3],.35);ctx.lineWidth=pr*.12;
+  ctx.beginPath();ctx.arc(0,0,pr*1.55,0,Math.PI*2);ctx.stroke();ctx.restore();
+  // Milky way band
+  const mw=ctx.createLinearGradient(0,H*.4,W,H*.6);
+  mw.addColorStop(0,'transparent');mw.addColorStop(.5,rgba(pal[3],.07));mw.addColorStop(1,'transparent');
+  ctx.fillStyle=mw;ctx.fillRect(0,0,W,H);
+}
+
+function drawNature(ctx,W,H,pal,en,it){
+  // Sky-to-ground gradient
+  const ng=ctx.createLinearGradient(0,0,0,H);
+  ng.addColorStop(0,rgba(pal[0],.0));ng.addColorStop(.6,rgba(pal[1],.3));ng.addColorStop(1,rgba(pal[2],.7));
+  ctx.fillStyle=ng;ctx.fillRect(0,0,W,H);
+
+  // Sun/moon glow
+  const sy=H*(0.22+en*.05);
+  const sg=ctx.createRadialGradient(W*.65,sy,0,W*.65,sy,W*.2);
+  sg.addColorStop(0,'rgba(255,210,150,0.7)');sg.addColorStop(.4,'rgba(255,160,80,0.25)');sg.addColorStop(1,'transparent');
+  ctx.fillStyle=sg;ctx.fillRect(0,0,W,H);
+
+  // Horizon land
+  const hy=H*.68;
+  const lg=ctx.createLinearGradient(0,hy,0,H);
+  lg.addColorStop(0,rgba(pal[2],.4));lg.addColorStop(1,rgba(pal[0],.9));
+  ctx.fillStyle=lg;ctx.fillRect(0,hy,W,H-hy);
+
+  // Trees
+  const trees=6+Math.round(it*8);
+  for(let i=0;i<trees;i++){
+    const tx=Math.random()*W,th=H*(.12+Math.random()*.18),tw=W*.018;
+    ctx.fillStyle=rgba(pal[0],.85);
+    ctx.beginPath();ctx.moveTo(tx,hy);ctx.lineTo(tx-tw,hy);ctx.lineTo(tx,hy-th);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(tx,hy);ctx.lineTo(tx+tw,hy);ctx.lineTo(tx,hy-th);ctx.closePath();ctx.fill();
+  }
+
+  // Mist
+  const mist=ctx.createLinearGradient(0,hy-H*.08,0,hy+H*.05);
+  mist.addColorStop(0,'transparent');mist.addColorStop(.5,rgba(pal[3],.08));mist.addColorStop(1,'transparent');
+  ctx.fillStyle=mist;ctx.fillRect(0,0,W,H);
+}
+
+function drawLofi(ctx,W,H,pal,en,it){
+  // Warm window light
+  const wl=ctx.createLinearGradient(W*.25,0,W*.75,H*.55);
+  wl.addColorStop(0,'rgba(255,230,180,0.13)');wl.addColorStop(1,'transparent');
+  ctx.fillStyle=wl;ctx.fillRect(0,0,W,H);
+
+  // Bokeh circles
+  const bk=8+Math.round(it*12);
+  for(let i=0;i<bk;i++){
+    const bx=Math.random()*W,by=Math.random()*H,br=W*(.02+Math.random()*.07);
+    const bg=ctx.createRadialGradient(bx,by,0,bx,by,br);
+    bg.addColorStop(0,rgba(pal[3],.25));bg.addColorStop(1,'transparent');
+    ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  }
+
+  // Rain streaks
+  if(en>.5){
+    ctx.strokeStyle='rgba(180,200,255,0.06)';ctx.lineWidth=.5;
+    for(let i=0;i<60;i++){
+      const rx=Math.random()*W,ry=Math.random()*H;
+      ctx.beginPath();ctx.moveTo(rx,ry);ctx.lineTo(rx-4,ry+H*.06);ctx.stroke();
+    }
+  }
+
+  // Warm gradient overlay
+  const wg=ctx.createRadialGradient(W*.4,H*.35,0,W*.4,H*.35,W*.5);
+  wg.addColorStop(0,rgba(pal[3],.2));wg.addColorStop(1,'transparent');
+  ctx.fillStyle=wg;ctx.fillRect(0,0,W,H);
+}
+
+function drawMinimal(ctx,W,H,pal,en,it){
+  // Subtle gradient sweep
+  const mg=ctx.createLinearGradient(0,0,W,H);
+  mg.addColorStop(0,rgba(pal[3],.0));mg.addColorStop(.5,rgba(pal[3],.08));mg.addColorStop(1,rgba(pal[3],.0));
+  ctx.fillStyle=mg;ctx.fillRect(0,0,W,H);
+
+  // Fine lines
+  ctx.strokeStyle=`rgba(255,255,255,0.04)`;ctx.lineWidth=.6;
+  const lines=3+Math.round(it*4);
+  for(let i=0;i<lines;i++){
+    const y=H*(.2+i/(lines+1)*.6);
+    ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();
+  }
+
+  // Concentric circles
+  const cx=W*(.2+en*.5),cy=H*(.3+en*.2);
+  const rings=2+Math.round(it*4);
+  for(let i=1;i<=rings;i++){
+    ctx.strokeStyle=rgba(pal[3],.06+i*.01);ctx.lineWidth=.6;
+    ctx.beginPath();ctx.arc(cx,cy,W*(i*.07),0,Math.PI*2);ctx.stroke();
+  }
+
+  // Single bold glow
+  const sg=ctx.createRadialGradient(W*.6,H*.4,0,W*.6,H*.4,W*.35);
+  sg.addColorStop(0,rgba(pal[3],.18));sg.addColorStop(1,'transparent');
+  ctx.fillStyle=sg;ctx.fillRect(0,0,W,H);
+}
+
+function drawGeo(ctx,W,H,pal,en,it){
+  ctx.save();ctx.translate(W/2,H/2);
+  const layers=3+Math.round(it*3);
+  for(let l=0;l<layers;l++){
+    ctx.rotate(Math.PI/6);
+    const sides=6;const r=W*(.12+l*.1);
+    ctx.strokeStyle=rgba(pal[3],.1+l*.02);ctx.lineWidth=.6;
+    // Hexagon
+    ctx.beginPath();
+    for(let i=0;i<sides;i++){const a=i*Math.PI*2/sides;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r);}
+    ctx.closePath();ctx.stroke();
+    // Circles at vertices
+    for(let i=0;i<sides;i++){
+      const a=i*Math.PI*2/sides;const x=Math.cos(a)*r,y=Math.sin(a)*r;
+      ctx.beginPath();ctx.arc(x,y,r*.5,0,Math.PI*2);ctx.stroke();
+    }
+  }
+  ctx.restore();
+  // Center glow
+  const cg=ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,W*.25);
+  cg.addColorStop(0,rgba(pal[3],.3));cg.addColorStop(1,'transparent');
+  ctx.fillStyle=cg;ctx.fillRect(0,0,W,H);
+}
+
+function drawPaint(ctx,W,H,pal,en,it){
+  // Painterly blobs
+  const blobs=8+Math.round(it*10);
+  for(let i=0;i<blobs;i++){
+    const bx=Math.random()*W,by=Math.random()*H,r=W*(.04+Math.random()*.15);
+    const bg=ctx.createRadialGradient(bx,by,0,bx,by,r);
+    const idx=Math.floor(Math.random()*4);
+    bg.addColorStop(0,rgba(pal[idx],.5));bg.addColorStop(1,'transparent');
+    ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  }
+  // Texture strokes
+  ctx.strokeStyle=rgba(pal[3],.08);ctx.lineWidth=2;
+  for(let i=0;i<20;i++){
+    const x1=Math.random()*W,y1=Math.random()*H;
+    ctx.beginPath();ctx.moveTo(x1,y1);
+    ctx.bezierCurveTo(x1+W*.1,y1-H*.05,x1+W*.2,y1+H*.05,x1+W*.3,y1);ctx.stroke();
+  }
+}
+
+function drawDefault(ctx,W,H,pal,en,it){
+  for(let i=0;i<6;i++){
+    const x=Math.random()*W,y=Math.random()*H,r=W*(.08+Math.random()*.2);
+    const g=ctx.createRadialGradient(x,y,0,x,y,r);
+    g.addColorStop(0,rgba(pal[Math.floor(Math.random()*4)],.3));g.addColorStop(1,'transparent');
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  }
+}
+
+// ===== HERO SHOWCASE =====
+function buildShowcase(){
+  const wrap=document.getElementById('showcase');
+  const cards=[
+    {w:155,h:280,label:'Lofi Aesthetic',v:['Lofi'],c:['Rose'],e:3,i:5,d:7},
+    {w:175,h:330,label:'Cyberpunk',v:['Cyberpunk'],c:['Deep Purple'],e:8,i:8,d:9},
+    {w:155,h:280,label:'Ocean Calm',v:['Calm'],c:['Cyber Teal'],e:2,i:3,d:4},
+    {w:140,h:240,label:'Synthwave',v:['Synthwave'],c:['Neon Pink'],e:7,i:7,d:8},
+  ];
+  cards.forEach(c=>{
+    const div=document.createElement('div');div.className='sc-card';div.style.width=c.w+'px';
+    const cvs=makeCanvas(c.w,c.h);
+    drawWall(cvs,c.v,c.c,c.e,c.i,c.d);
+    const lbl=document.createElement('div');lbl.className='sc-lbl';lbl.textContent=c.label;
+    div.appendChild(cvs);div.appendChild(lbl);
+    div.onclick=()=>goto('generate');
+    wrap.appendChild(div);
+  });
+}
+
+// ===== STEPS =====
+const SN=['Vibe','Colors','Energy','Device','Generate'];
+function renderStep(n){
+  S.step=n;
+  const hdr=document.getElementById('shdr');hdr.innerHTML='';
+  SN.forEach((lbl,i)=>{
+    const el=document.createElement('div');
+    el.className='sp '+(i+1<n?'done':i+1===n?'active':'inactive');
+    el.textContent=`${i+1} · ${lbl}`;
+    if(i+1<=n)el.onclick=()=>renderStep(i+1);
+    hdr.appendChild(el);
+  });
+  const ct=document.getElementById('sct');
+
+  if(n===1){
+    ct.innerHTML=`<p style="font-size:13px;color:var(--mu);margin-bottom:20px;">Pick 1–3 vibes. Mix them for unique results.</p><div class="vg" id="vg"></div><div style="display:flex;justify-content:flex-end;"><button class="btn-primary" style="padding:12px 30px;font-size:14px;" onclick="nxt(1)">Next →</button></div>`;
+    const vg=document.getElementById('vg');
+    VIBES.forEach(v=>{
+      const el=document.createElement('div');el.className='vc'+(S.vibes.includes(v.n)?' sel':'');
+      el.innerHTML=`<span class="vi">${v.i}</span><div class="vn">${v.n}</div><div class="vs">${v.s}</div>`;
+      el.onclick=()=>togV(v.n,el);vg.appendChild(el);
+    });
+  } else if(n===2){
+    ct.innerHTML=`<p style="font-size:13px;color:var(--mu);margin-bottom:20px;">Choose up to 3 colors for your palette.</p><div class="cg" id="cg"></div><div style="display:flex;justify-content:space-between;margin-top:16px;"><button class="btn-ghost" style="padding:11px 22px;font-size:13px;" onclick="renderStep(1)">← Back</button><button class="btn-primary" style="padding:11px 28px;font-size:14px;" onclick="nxt(2)">Next →</button></div>`;
+    const cg=document.getElementById('cg');
+    COLORS.forEach(c=>{
+      const el=document.createElement('div');el.className='cs'+(S.colors.includes(c.n)?' sel':'');
+      el.style.background=c.h;el.title=c.n;el.onclick=()=>togC(c.n,el);cg.appendChild(el);
+    });
+  } else if(n===3){
+    ct.innerHTML=`<div style="max-width:580px;">
+      <p style="font-size:13px;color:var(--mu);margin-bottom:28px;">Fine-tune the feeling of your wallpaper.</p>
+      <div class="sg"><div class="sl2"><span>Energy Level</span><span id="ev">${S.energy}/10</span></div>
+        <input type="range" class="cr" min="1" max="10" value="${S.energy}" oninput="S.energy=+this.value;document.getElementById('ev').textContent=this.value+'/10'">
+        <div style="display:flex;justify-content:space-between;margin-top:4px;font-size:10px;color:var(--mu);"><span>Calm</span><span>Intense</span></div></div>
+      <div class="sg"><div class="sl2"><span>Detail Intensity</span><span id="iv">${S.intensity}/10</span></div>
+        <input type="range" class="cr" min="1" max="10" value="${S.intensity}" oninput="S.intensity=+this.value;document.getElementById('iv').textContent=this.value+'/10'">
+        <div style="display:flex;justify-content:space-between;margin-top:4px;font-size:10px;color:var(--mu);"><span>Minimal</span><span>Hyper-detailed</span></div></div>
+      <div class="sg"><div class="sl2"><span>Darkness</span><span id="dv">${S.darkness}/10</span></div>
+        <input type="range" class="cr" min="1" max="10" value="${S.darkness}" oninput="S.darkness=+this.value;document.getElementById('dv').textContent=this.value+'/10'">
+        <div style="display:flex;justify-content:space-between;margin-top:4px;font-size:10px;color:var(--mu);"><span>Light</span><span>Dark</span></div></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;margin-top:24px;"><button class="btn-ghost" style="padding:11px 22px;font-size:13px;" onclick="renderStep(2)">← Back</button><button class="btn-primary" style="padding:11px 28px;font-size:14px;" onclick="nxt(3)">Next →</button></div>`;
+  } else if(n===4){
+    ct.innerHTML=`<p style="font-size:13px;color:var(--mu);margin-bottom:20px;">Choose your device — sets the correct aspect ratio.</p><div class="dg" id="dg"></div><div style="display:flex;justify-content:space-between;margin-top:24px;"><button class="btn-ghost" style="padding:11px 22px;font-size:13px;" onclick="renderStep(3)">← Back</button><button class="btn-primary" style="padding:11px 28px;font-size:14px;" onclick="nxt(4)">Next →</button></div>`;
+    const dg=document.getElementById('dg');
+    DEVICES.forEach(d=>{
+      const el=document.createElement('div');el.className='dc'+(S.device===d.k?' sel':'');
+      el.innerHTML=`<span class="di">${d.i}</span><div class="dn">${d.n}</div><div class="dr">${d.r}</div>`;
+      el.onclick=()=>{S.device=d.k;document.querySelectorAll('.dc').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');};
+      dg.appendChild(el);
+    });
+  } else if(n===5){
+    const dev=DEVICES.find(d=>d.k===S.device)||DEVICES[0];
+    ct.innerHTML=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:640px;margin-bottom:28px;">
+      <div style="background:var(--sf2);border-radius:14px;padding:18px;border:0.5px solid var(--bd);"><p style="font-size:10px;color:var(--mu);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">Vibe(s)</p><p style="font-size:14px;font-weight:600;">${S.vibes.join(', ')||'Mixed'}</p></div>
+      <div style="background:var(--sf2);border-radius:14px;padding:18px;border:0.5px solid var(--bd);"><p style="font-size:10px;color:var(--mu);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">Colors</p><p style="font-size:14px;font-weight:600;">${S.colors.join(', ')||'Auto'}</p></div>
+      <div style="background:var(--sf2);border-radius:14px;padding:18px;border:0.5px solid var(--bd);"><p style="font-size:10px;color:var(--mu);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">Energy / Detail</p><p style="font-size:14px;font-weight:600;">${S.energy}/10 · ${S.intensity}/10</p></div>
+      <div style="background:var(--sf2);border-radius:14px;padding:18px;border:0.5px solid var(--bd);"><p style="font-size:10px;color:var(--mu);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">Device</p><p style="font-size:14px;font-weight:600;">${dev.n} · ${dev.r}</p></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <button class="btn-ghost" style="padding:11px 22px;font-size:13px;" onclick="renderStep(4)">← Back</button>
+      <button class="gb" id="gbtn" onclick="generate()"><div class="shim"></div>✦ Generate My Wallpaper</button>
+    </div>`;
+  }
+}
+
+function togV(n,el){if(S.vibes.includes(n)){S.vibes=S.vibes.filter(v=>v!==n);el.classList.remove('sel');}else{if(S.vibes.length>=3){notify('Max 3 vibes!');return;}S.vibes.push(n);el.classList.add('sel');}}
+function togC(n,el){if(S.colors.includes(n)){S.colors=S.colors.filter(c=>c!==n);el.classList.remove('sel');}else{if(S.colors.length>=3){notify('Max 3 colors!');return;}S.colors.push(n);el.classList.add('sel');}}
+function nxt(c){if(c===1&&S.vibes.length===0){notify('Pick at least one vibe!');return;}if(c===4&&!S.device){notify('Select your device!');return;}renderStep(c+1);}
+
+// ===== GENERATION =====
+async function generate(){
+  const btn=document.getElementById('gbtn');
+  btn.disabled=true;btn.innerHTML='<div class="shim"></div>⏳ Crafting...';
+  const rs=document.getElementById('result');
+  rs.style.display='block';rs.scrollIntoView({behavior:'smooth',block:'start'});
+  const wf=document.getElementById('wf');
+  wf.innerHTML=`<div class="lf"><div class="spin"></div><p class="ls" id="lst">Calling Vibe Engine...</p></div>`;
+  const dev=DEVICES.find(d=>d.k===S.device)||DEVICES[0];
+  const vibeStr=S.vibes.join(' + ')||'Chill';
+
+  // Get AI prompt from Claude
+  let aiData={prompt:`${vibeStr} aesthetic, ${S.colors.join(', ')} palette, cinematic`,title:S.vibes[0]||'Vibe',details:`A ${vibeStr} wallpaper for your ${dev.n}.`,style:VIBE_STYLE[S.vibes[0]]||'default'};
+  try{
+    setLst('Building cinematic prompt...');
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',max_tokens:600,
+        system:`You are VibeWall's Vibe Engine. Return ONLY a valid JSON object, no markdown, no backticks. Keys: "prompt" (60-80 word cinematic art prompt), "title" (2-4 words), "details" (one sentence), "style" (one of: cyber, synth, space, nature, lofi, minimal, geo, paint, default)`,
+        messages:[{role:'user',content:`Vibes: ${vibeStr}\nColors: ${S.colors.join(', ')||'auto'}\nEnergy: ${S.energy}/10\nDetail: ${S.intensity}/10\nDarkness: ${S.darkness}/10\nDevice: ${dev.n}\n\nReturn only the JSON object.`}]
+      })
+    });
+    const d=await res.json();
+    const raw=d.content&&d.content[0]&&d.content[0].text||'{}';
+    const cleaned=raw.replace(/```json|```/g,'').trim();
+    const parsed=JSON.parse(cleaned);
+    if(parsed.prompt)aiData=parsed;
+  }catch(e){console.warn('AI prompt fallback',e);}
+
+  S.prompt=aiData.prompt;
+  document.getElementById('gp').textContent=aiData.prompt;
+  document.getElementById('wd').textContent=(aiData.details||'')+` Resolution: ${dev.r}.`;
+
+  setLst('Rendering wallpaper...');
+
+  // Draw canvas
+  const isP=['iphone','android','watch'].includes(dev.k);
+  const cw=isP?480:800;
+  const ch=isP?Math.round(cw/dev.ratio):Math.round(cw/dev.ratio);
+  const canvas=makeCanvas(cw,ch);
+
+  // Use AI style if valid
+  const validStyles=['cyber','synth','space','nature','lofi','minimal','geo','paint','default'];
+  const overrideStyle=validStyles.includes(aiData.style)?aiData.style:null;
+
+  // Temporarily patch VIBE_STYLE if AI gave us a style
+  const origStyle=VIBE_STYLE[S.vibes[0]];
+  if(overrideStyle)VIBE_STYLE[S.vibes[0]]=overrideStyle;
+  drawWall(canvas,S.vibes,S.colors,S.energy,S.intensity,S.darkness);
+  if(overrideStyle)VIBE_STYLE[S.vibes[0]]=origStyle;
+
+  S.cvs=canvas;
+  wf.innerHTML='';
+  canvas.style.width='100%';canvas.style.height='auto';canvas.style.display='block';canvas.style.borderRadius='24px';
+  wf.appendChild(canvas);
+
+  buildMockups(canvas,dev.k);
+  btn.disabled=false;btn.innerHTML='<div class="shim"></div>✦ Generate Another';
+  notify('✦ Your wallpaper is ready!');
+}
+
+function setLst(t){const el=document.getElementById('lst');if(el)el.textContent=t;}
+
+function buildMockups(src,dk){
+  const row=document.getElementById('mr');row.innerHTML='';
+  if(['iphone','android'].includes(dk)){
+    const pm=document.createElement('div');pm.className='pm';
+    const ps=document.createElement('div');ps.className='ps';
+    const mc=makeCanvas(90,175);const ctx=mc.getContext('2d');ctx.drawImage(src,0,0,90,175);
+    mc.style.width='100%';mc.style.height='100%';mc.style.borderRadius='13px';
+    ps.appendChild(mc);pm.appendChild(ps);row.appendChild(pm);
+  }
+  if(['macbook','windows','4k'].includes(dk)){
+    const lm=document.createElement('div');lm.className='lm';
+    const lb=document.createElement('div');lb.className='lb2';
+    const lsw=document.createElement('div');lsw.className='lsw';
+    const mc=makeCanvas(300,188);const ctx=mc.getContext('2d');ctx.drawImage(src,0,0,300,188);
+    mc.style.width='100%';mc.style.height='100%';
+    lsw.appendChild(mc);lb.appendChild(lsw);
+    const lc=document.createElement('div');lc.className='lc';
+    lm.appendChild(lb);lm.appendChild(lc);row.appendChild(lm);
+  }
+}
+
+function exportW(){
+  if(!S.cvs){notify('Generate a wallpaper first!');return;}
+  const a=document.createElement('a');
+  a.download=`vibewall-${(S.vibes[0]||'wall').toLowerCase().replace(/\s/g,'-')}.png`;
+  a.href=S.cvs.toDataURL('image/png');a.click();
+  notify('⬇ Downloading...');
+}
+function remixW(){S.vibes=[];S.colors=[];S.device=null;S.cvs=null;document.getElementById('result').style.display='none';renderStep(1);goto('generate');}
+function shareW(){if(navigator.share)navigator.share({title:'My VibeWall',text:S.prompt,url:location.href});else{navigator.clipboard.writeText(location.href);notify('Link copied!');}}
+
+// ===== GALLERY =====
+const GAL=[
+  {v:['Cyberpunk'],c:['Deep Purple'],e:9,i:8,d:9,h:280,lbl:'Neon City',vb:'Cyberpunk'},
+  {v:['Calm'],c:['Cyber Teal'],e:2,i:3,d:3,h:210,lbl:'Ocean Breath',vb:'Calm'},
+  {v:['Lofi'],c:['Rose'],e:3,i:5,d:7,h:320,lbl:'Late Night',vb:'Lofi'},
+  {v:['Space'],c:['Indigo'],e:6,i:7,d:9,h:240,lbl:'Nebula',vb:'Space'},
+  {v:['Synthwave'],c:['Neon Pink'],e:8,i:7,d:8,h:290,lbl:'Retro Future',vb:'Synthwave'},
+  {v:['Nature'],c:['Emerald'],e:4,i:4,d:5,h:220,lbl:'Forest Spirit',vb:'Nature'},
+  {v:['Spiritual'],c:['Amber Gold'],e:5,i:8,d:6,h:300,lbl:'Sacred Geo',vb:'Spiritual'},
+  {v:['Minimal'],c:['Midnight'],e:2,i:2,d:8,h:200,lbl:'Pure Dark',vb:'Minimal'},
+  {v:['Aggressive'],c:['Crimson'],e:10,i:9,d:9,h:260,lbl:'Red Energy',vb:'Aggressive'},
+];
+
+function buildGallery(){
+  const m=document.getElementById('masonry');
+  GAL.forEach(g=>{
+    const div=document.createElement('div');div.className='mi';
+    const cvs=makeCanvas(300,g.h);drawWall(cvs,g.v,g.c,g.e,g.i,g.d);
+    cvs.style.width='100%';cvs.style.display='block';
+    const ov=document.createElement('div');ov.className='mo';
+    ov.innerHTML=`<div class="mm"><h4>${g.lbl}</h4><p>${g.vb}</p></div>`;
+    div.appendChild(cvs);div.appendChild(ov);
+    div.onclick=()=>notify(`✦ "${g.lbl}" — click Generate to make yours!`);
+    m.appendChild(div);
+  });
+}
+
+const TRENDS=[
+  {n:'Cyberpunk Nights',v:['Cyberpunk'],c:['Deep Purple'],e:9,i:9,d:9,ct:'12.4k'},
+  {n:'Lofi Dreams',v:['Lofi'],c:['Rose'],e:3,i:5,d:7,ct:'9.8k'},
+  {n:'Dark Academia',v:['Dark Academia'],c:['Amber Gold'],e:4,i:6,d:8,ct:'8.1k'},
+  {n:'Neon Minimal',v:['Minimal'],c:['Cyber Teal'],e:2,i:2,d:9,ct:'7.3k'},
+  {n:'Space Opera',v:['Space'],c:['Indigo'],e:7,i:8,d:9,ct:'6.9k'},
+  {n:'Synthwave City',v:['Synthwave'],c:['Neon Pink'],e:8,i:7,d:8,ct:'6.2k'},
+  {n:'Forest Zen',v:['Nature'],c:['Emerald'],e:3,i:4,d:5,ct:'5.8k'},
+];
+function buildTrending(){
+  const sc=document.getElementById('tsc');
+  TRENDS.forEach(t=>{
+    const div=document.createElement('div');div.className='tc';
+    const cvs=makeCanvas(210,270);drawWall(cvs,t.v,t.c,t.e,t.i,t.d);
+    cvs.style.cssText='position:absolute;inset:0;width:100%;height:100%;';
+    const con=document.createElement('div');con.className='tcn';
+    con.innerHTML=`<div class="tt">Trending</div><div class="tn">${t.n}</div><div class="tct">${t.ct} wallpapers</div>`;
+    div.appendChild(cvs);div.appendChild(con);
+    div.onclick=()=>notify(`✦ "${t.n}" — try Generate!`);
+    sc.appendChild(div);
+  });
+}
+
+const COMM=[
+  {v:['Cyberpunk'],c:['Deep Purple'],e:9,i:8,d:9,cr:'@xynova',av:'XY',ab:'#4c1d95',lk:342},
+  {v:['Nature'],c:['Emerald'],e:3,i:4,d:4,cr:'@leaf.ai',av:'LA',ab:'#065f46',lk:218},
+  {v:['Lofi'],c:['Rose'],e:3,i:5,d:7,cr:'@moodboard',av:'MB',ab:'#9d174d',lk:189},
+  {v:['Space'],c:['Indigo'],e:6,i:7,d:9,cr:'@cosmixel',av:'CX',ab:'#1e40af',lk:156},
+  {v:['Minimal'],c:['Amber Gold'],e:2,i:2,d:6,cr:'@sunriser',av:'SR',ab:'#92400e',lk:134},
+  {v:['Spiritual'],c:['Deep Purple'],e:5,i:8,d:7,cr:'@voidwitch',av:'VW',ab:'#5b21b6',lk:298},
+];
+function buildCommunity(){
+  const g=document.getElementById('cg2');
+  COMM.forEach(c=>{
+    const div=document.createElement('div');div.className='cc';
+    const cw=document.createElement('div');cw.className='cw';
+    const cvs=makeCanvas(200,356);drawWall(cvs,c.v,c.c,c.e||5,c.i||5,c.d||7);
+    cvs.style.width='100%';cvs.style.height='100%';cvs.style.display='block';
+    cw.appendChild(cvs);
+    let liked=false;
+    const cf=document.createElement('div');cf.className='cf';
+    cf.innerHTML=`<div class="cr2"><div class="av" style="background:${c.ab};">${c.av}</div><span class="cn2">${c.cr}</span></div><button class="lb3" id="l${c.cr}">♥ ${c.lk}</button>`;
+    div.appendChild(cw);div.appendChild(cf);
+    const lb=cf.querySelector('.lb3');
+    lb.onclick=e=>{e.stopPropagation();liked=!liked;lb.textContent=`♥ ${c.lk+(liked?1:0)}`;lb.classList.toggle('liked',liked);};
+    g.appendChild(div);
+  });
+}
+
+function notify(msg){const el=document.getElementById('notif');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),3000);}
+function goto(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+
+window.addEventListener('load',()=>{
+  buildShowcase();
+  renderStep(1);
+  buildGallery();
+  buildTrending();
+  buildCommunity();
+});
+</script>
+</body>
+</html>
